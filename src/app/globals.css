@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #07090d;
+  --bg-surface: #0d121a;
+  --bg-secondary: #111a24;
+  --border-charcoal: rgba(170, 179, 192, 0.16);
+  --border-gold: rgba(198, 168, 102, 0.36);
+  --text-primary: #f2f4f7;
+  --text-secondary: #aab3c0;
+  --gotham-gold: #c6a866;
+  --electric-blue: #78bce8;
+}
+
+@theme inline {
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+::selection {
+  background-color: rgba(198, 168, 102, 0.3);
+  color: #f8fafc;
+}
+
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gotham-gold);
+  outline-offset: 3px;
+}
+
+/* Native top-layer modal containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(4, 6, 10, 0.85);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Graphic-novel halftone texture */
+.halftone-bg {
+  background-image: radial-gradient(
+    rgba(198, 168, 102, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: 10px 10px;
+}
+
+.halftone-dark {
+  background-image: radial-gradient(
+    rgba(170, 179, 192, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+/* Blueprint engineering grid */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(120, 188, 232, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 188, 232, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle noir grain */
+.noir-grain {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 3px 3px;
+}
+
+/* Diagonal subtle rain streaks */
+.noir-rain {
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent,
+    transparent 26px,
+    rgba(170, 179, 192, 0.032) 26px,
+    rgba(170, 179, 192, 0.032) 27px
+  );
+}
+
+/* Scroll-driven skyline parallax (compositor-only, opted-in when supported and motion allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes skyline-drift {
+    from {
+      transform: translateY(0) scale(1.06);
+    }
+    to {
+      transform: translateY(48px) scale(1.1);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .skyline-parallax {
+      animation: skyline-drift linear both;
+      animation-timeline: view();
+      animation-range: exit -10% exit 100%;
+    }
+  }
+
+  @keyframes rain-fall {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: -32px 128px;
+    }
+  }
+
+  .noir-rain-animated {
+    animation: rain-fall 2.6s linear infinite;
+  }
+
+  @keyframes signal-sweep {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.75;
+    }
+    75% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translateX(320%);
+      opacity: 0;
+    }
+  }
+
+  .signal-sweep-bar {
+    animation: signal-sweep 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(10px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .hero-rise-1 {
+    animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-rise-2 {
+    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+
+  .hero-rise-3 {
+    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+}
+
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  border: 1px solid var(--gotham-gold);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0.65rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
